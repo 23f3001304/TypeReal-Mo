@@ -1,0 +1,86 @@
+.wrap {
+  position: relative;
+  font-family: var(--tr-font-passage);
+  font-size: clamp(15px, 2.8vw, var(--tr-text-passage));
+  line-height: 1.75;
+  letter-spacing: var(--tr-tracking-mono);
+  color: var(--tr-color-fg-dim);
+  user-select: none;
+}
+
+.passage {
+  position: relative;
+  /* Wrap only at word boundaries - never mid-word. */
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.space {
+  display: inline;
+  white-space: normal;
+}
+
+.char {
+  position: relative;
+  transition: color var(--tr-motion-fast) var(--tr-ease);
+}
+
+.char[data-state='untyped'] { color: var(--tr-color-fg-dim); }
+.char[data-state='correct'] { color: var(--tr-color-fg); }
+.char[data-state='opponent'] { color: var(--tr-color-opponent); }
+.char[data-state='incorrect'] {
+  color: var(--tr-color-error);
+  text-decoration: underline;
+  text-decoration-color: var(--tr-color-error);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.char[data-state='extra'] { color: var(--tr-color-warning); }
+
+.caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  background: var(--tr-color-accent);
+  border-radius: 1px;
+  transition:
+    transform 80ms var(--tr-ease),
+    height 80ms var(--tr-ease);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.caretTyping {
+  /* solid while typing */
+  opacity: 1;
+}
+
+.caret:not(.caretTyping) {
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+
+.caretOpponent {
+  background: var(--tr-color-opponent);
+}
+
+.opponentDot {
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tr-color-opponent);
+}
+
+@keyframes blink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 1; }
+}

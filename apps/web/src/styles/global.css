@@ -1,0 +1,122 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+html {
+  /* keep root font-size at 16px so rem math is standard;
+     body sets the 13px reading size from the design doc */
+  font-size: 16px;
+  background: var(--tr-color-bg);
+  color: var(--tr-color-fg);
+  font-family: var(--tr-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--tr-color-bg);
+  font-size: var(--tr-text-sm);
+  line-height: 1.5;
+  letter-spacing: var(--tr-tracking-tight);
+}
+
+::selection {
+  background: var(--tr-color-accent);
+  color: var(--tr-color-bg);
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+button[data-loading='true'] {
+  cursor: wait;
+}
+
+button[data-loading='true']::before {
+  content: '';
+  width: 0.85em;
+  height: 0.85em;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  opacity: 0.82;
+  animation: tr-button-spin 700ms linear infinite;
+}
+
+button[data-loading='true']:disabled {
+  cursor: wait;
+}
+
+@keyframes tr-button-spin {
+  to { transform: rotate(360deg); }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: var(--tr-tracking-tighter);
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+
+/* Numbers tabular wherever they appear */
+.tr-tnum { font-variant-numeric: tabular-nums; }
+
+/* Mono caps strip pattern */
+.tr-meta {
+  font-family: var(--tr-font-mono);
+  font-size: var(--tr-text-xs);
+  color: var(--tr-color-fg-muted);
+  letter-spacing: var(--tr-tracking-caps);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar - same inset metaphor as the rest of the UI.
+ * Track is part of the page; thumb is a tiny inset pill in border-strong. */
+* {
+  scrollbar-color: var(--tr-color-border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--tr-color-border-strong);
+  border-radius: var(--tr-radius-pill);
+  border: 2px solid var(--tr-color-bg);
+  background-clip: padding-box;
+  transition: background-color var(--tr-motion-base) var(--tr-ease);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tr-color-fg-dim);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Reduced motion killswitch */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

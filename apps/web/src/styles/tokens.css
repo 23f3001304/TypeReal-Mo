@@ -1,0 +1,223 @@
+/* TypeReal - design tokens
+ * Source of truth for color, spacing, radius, type, motion.
+ * Every component reads from these. Never raw hex or px in components.
+ * See design-language doc §2.
+ */
+
+:root {
+  /* --- Surface stack: deepest (page) to highest (popover) --- */
+  --tr-color-bg:          #0c0c0d;
+  --tr-color-surface:     #131316;
+  --tr-color-surface-2:   #1a1a1f;
+  --tr-color-surface-3:   #22222a;
+
+  /* --- Foreground stack --- */
+  --tr-color-fg:          #e8e8ea;
+  --tr-color-fg-muted:    #8a8a92;
+  --tr-color-fg-dim:      #44444a;
+
+  /* --- Borders --- */
+  --tr-color-border:        #25252c;
+  --tr-color-border-strong: #3a3a44;
+
+  /* --- Semantic --- */
+  --tr-color-accent:   #d97757;
+  --tr-color-success:  #7cb88a;
+  --tr-color-error:    #e06464;
+  --tr-color-warning:  #d4a056;
+  --tr-color-opponent: #5b8cff;
+  --tr-color-ghost:    #a96bff;
+
+  /* --- Inset shadow channels (the signature) --- */
+  --tr-shadow-inset-top:     rgba(0, 0, 0, 0.45);
+  --tr-shadow-inset-bottom:  rgba(255, 255, 255, 0.02);
+  --tr-shadow-inset-pressed: rgba(0, 0, 0, 0.6);
+
+  /* --- Spacing (doubling) --- */
+  --tr-space-1:  4px;
+  --tr-space-2:  8px;
+  --tr-space-3:  12px;
+  --tr-space-4:  16px;
+  --tr-space-6:  24px;
+  --tr-space-8:  32px;
+  --tr-space-12: 48px;
+  --tr-space-16: 64px;
+  --tr-space-24: 96px;
+
+  /* --- Radius --- */
+  --tr-radius-sm:   3px;
+  --tr-radius:      5px;
+  --tr-radius-lg:   8px;
+  --tr-radius-pill: 999px;
+
+  /* --- Type --- */
+  --tr-font-sans:    'Inter', ui-sans-serif, system-ui, sans-serif;
+  --tr-font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --tr-font-passage: var(--tr-font-mono);
+  --tr-passage-leading: 1.75;
+  --tr-passage-line-box: 1.75em;
+
+  --tr-text-xs:      11px;
+  --tr-text-sm:      13px;
+  --tr-text-base:    15px;
+  --tr-text-md:      17px;
+  --tr-text-lg:      20px;
+  --tr-text-xl:      28px;
+  --tr-text-2xl:     40px;
+  --tr-text-passage: 26px;
+
+  --tr-tracking-tight:   -0.022em;
+  --tr-tracking-tighter: -0.028em;
+  --tr-tracking-normal:  0;
+  --tr-tracking-mono:    0;
+  --tr-tracking-caps:    0.04em;
+
+  /* --- Motion --- */
+  --tr-motion-instant: 0ms;
+  --tr-motion-fast:    80ms;
+  --tr-motion-base:    120ms;
+  --tr-motion-slow:    200ms;
+  --tr-motion-page:    280ms;
+  --tr-ease:           cubic-bezier(0.2, 0, 0, 1);
+  --tr-ease-snap:      cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- Solar Dusk: warm dark, amber accent --- */
+[data-theme='solar-dusk'] {
+  --tr-color-bg:          #1a1410;
+  --tr-color-surface:     #221a14;
+  --tr-color-surface-2:   #2c2218;
+  --tr-color-surface-3:   #382a1e;
+
+  --tr-color-fg:          #e8d4b8;
+  --tr-color-fg-muted:    #8a7560;
+  --tr-color-fg-dim:      #4a3d2e;
+
+  --tr-color-border:        #3a2d22;
+  --tr-color-border-strong: #5a4530;
+
+  --tr-color-accent:   #ff8c42;
+  --tr-color-success:  #9bc88a;
+  --tr-color-error:    #e84545;
+  --tr-color-warning:  #d4a056;
+  --tr-color-opponent: #6b9eff;
+  --tr-color-ghost:    #c388ff;
+
+  --tr-shadow-inset-top:     rgba(0, 0, 0, 0.5);
+  --tr-shadow-inset-bottom:  rgba(255, 180, 100, 0.04);
+  --tr-shadow-inset-pressed: rgba(0, 0, 0, 0.65);
+}
+
+/* --- Carbon: monochrome dark, rust semantic error --- */
+[data-theme='carbon'] {
+  --tr-color-bg:          #0a0a0a;
+  --tr-color-surface:     #131313;
+  --tr-color-surface-2:   #1c1c1c;
+  --tr-color-surface-3:   #262626;
+
+  --tr-color-fg:          #e8e8e8;
+  --tr-color-fg-muted:    #8a8a8a;
+  --tr-color-fg-dim:      #444444;
+
+  --tr-color-border:        #262626;
+  --tr-color-border-strong: #3a3a3a;
+
+  --tr-color-accent:   #b8b8b8;
+  --tr-color-success:  #a0a0a0;
+  --tr-color-error:    #c25a3e;
+  --tr-color-warning:  #909090;
+  --tr-color-opponent: #6a6a6a;
+  --tr-color-ghost:    #9a9a9a;
+
+  --tr-shadow-inset-top:     rgba(0, 0, 0, 0.5);
+  --tr-shadow-inset-bottom:  rgba(255, 255, 255, 0.025);
+  --tr-shadow-inset-pressed: rgba(0, 0, 0, 0.65);
+}
+
+/* --- Plasma: high-contrast dark, magenta accent --- */
+[data-theme='plasma'] {
+  --tr-color-bg:          #08080c;
+  --tr-color-surface:     #15151c;
+  --tr-color-surface-2:   #1d1d28;
+  --tr-color-surface-3:   #282834;
+
+  --tr-color-fg:          #f0f0f5;
+  --tr-color-fg-muted:    #909098;
+  --tr-color-fg-dim:      #3a3a48;
+
+  --tr-color-border:        #2a2a36;
+  --tr-color-border-strong: #44445a;
+
+  --tr-color-accent:   #e83cc4;
+  --tr-color-success:  #6ee7b7;
+  --tr-color-error:    #ff6b8a;
+  --tr-color-warning:  #ffb84c;
+  --tr-color-opponent: #4dd6ff;
+  --tr-color-ghost:    #b07cff;
+
+  --tr-shadow-inset-top:     rgba(0, 0, 0, 0.6);
+  --tr-shadow-inset-bottom:  rgba(232, 60, 196, 0.05);
+  --tr-shadow-inset-pressed: rgba(0, 0, 0, 0.75);
+}
+
+/* --- Forest: desaturated greens, low chroma --- */
+[data-theme='forest'] {
+  --tr-color-bg:          #0d130e;
+  --tr-color-surface:     #161e18;
+  --tr-color-surface-2:   #1d2820;
+  --tr-color-surface-3:   #263128;
+
+  --tr-color-fg:          #d8e0d6;
+  --tr-color-fg-muted:    #7a8a78;
+  --tr-color-fg-dim:      #404a40;
+
+  --tr-color-border:        #28332a;
+  --tr-color-border-strong: #3d4d3f;
+
+  --tr-color-accent:   #7aa088;
+  --tr-color-success:  #8fb89c;
+  --tr-color-error:    #c47878;
+  --tr-color-warning:  #b8a878;
+  --tr-color-opponent: #6890b8;
+  --tr-color-ghost:    #9b86c4;
+
+  --tr-shadow-inset-top:     rgba(0, 0, 0, 0.5);
+  --tr-shadow-inset-bottom:  rgba(180, 200, 180, 0.03);
+  --tr-shadow-inset-pressed: rgba(0, 0, 0, 0.65);
+}
+
+/* --- Paper (light) theme: defined at parity, never inverted by code --- */
+[data-theme='paper'] {
+  --tr-color-bg:          #fafaf7;
+  --tr-color-surface:     #f2f2ed;
+  --tr-color-surface-2:   #e8e8e2;
+  --tr-color-surface-3:   #dededa;
+
+  --tr-color-fg:          #1a1a1c;
+  --tr-color-fg-muted:    #6a6a72;
+  --tr-color-fg-dim:      #b8b8b8;
+
+  --tr-color-border:        #d8d8d2;
+  --tr-color-border-strong: #b8b8b0;
+
+  --tr-color-accent:   #c25a3e;
+  --tr-color-success:  #4a8b5c;
+  --tr-color-error:    #c23838;
+  --tr-color-warning:  #a87830;
+  --tr-color-opponent: #3565d4;
+  --tr-color-ghost:    #7c3aed;
+
+  --tr-shadow-inset-top:     rgba(0, 0, 0, 0.08);
+  --tr-shadow-inset-bottom:  rgba(255, 255, 255, 0.6);
+  --tr-shadow-inset-pressed: rgba(0, 0, 0, 0.15);
+}
+
+/* --- Density (working-doc §2.4) --- */
+[data-density='compact'] {
+  --tr-passage-leading: 1.5;
+  --tr-passage-line-box: 1.5em;
+}
+[data-density='spacious'] {
+  --tr-passage-leading: 2;
+  --tr-passage-line-box: 2em;
+}

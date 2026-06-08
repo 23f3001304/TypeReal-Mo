@@ -1,0 +1,265 @@
+/* Shared layout for Privacy and Terms pages. Editorial column,
+ * mono eyebrows, sans body copy, generous leading. No raised cards,
+ * just a measured column on the page background.
+ */
+
+.page {
+  --legal-shell-width: 820px;
+  --legal-shell-gutter: var(--tr-space-6);
+  --legal-section-number-width: 14px;
+  --legal-section-indent: calc(var(--legal-section-number-width) + var(--tr-space-3));
+
+  min-height: 100vh;
+  background: var(--tr-color-bg);
+  color: var(--tr-color-fg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- NAV --- */
+
+.nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--tr-space-4);
+  padding: var(--tr-space-4) var(--legal-shell-gutter);
+  border-bottom: 1px solid var(--tr-color-border);
+  max-width: var(--legal-shell-width);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tr-space-2);
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-text-base);
+  font-weight: 500;
+  letter-spacing: var(--tr-tracking-tighter);
+  color: var(--tr-color-fg);
+  text-decoration: none;
+}
+
+.brandMark {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--tr-color-fg);
+  border-radius: var(--tr-radius-sm);
+  box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.25);
+}
+
+.backLink {
+  font-size: var(--tr-text-sm);
+  color: var(--tr-color-fg-muted);
+  letter-spacing: var(--tr-tracking-tight);
+  text-decoration: none;
+  justify-self: end;
+  transition: color var(--tr-motion-base) var(--tr-ease);
+}
+.backLink:hover { color: var(--tr-color-fg); }
+
+/* --- MAIN --- */
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--legal-shell-width);
+  margin: 0 auto;
+  padding: var(--tr-space-12) var(--legal-shell-gutter) var(--tr-space-16);
+}
+
+.eyebrow {
+  font-family: var(--tr-font-mono);
+  font-size: var(--tr-text-xs);
+  color: var(--tr-color-fg-muted);
+  letter-spacing: var(--tr-tracking-caps);
+  text-transform: uppercase;
+  margin-bottom: var(--tr-space-3);
+}
+
+.title {
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-text-2xl);
+  letter-spacing: var(--tr-tracking-tighter);
+  font-weight: 500;
+  color: var(--tr-color-fg);
+  margin: 0 0 var(--tr-space-4) 0;
+  line-height: 1.1;
+}
+
+.lede {
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-text-md);
+  line-height: 1.6;
+  color: var(--tr-color-fg-muted);
+  letter-spacing: var(--tr-tracking-tight);
+  margin: 0 0 var(--tr-space-12) 0;
+  max-width: 72ch;
+}
+
+/* --- SECTIONS --- */
+
+.section {
+  margin-bottom: var(--tr-space-12);
+}
+
+.sectionTitle {
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-text-lg);
+  font-weight: 500;
+  letter-spacing: var(--tr-tracking-tight);
+  color: var(--tr-color-fg);
+  margin: 0 0 var(--tr-space-4) 0;
+  display: grid;
+  grid-template-columns: var(--legal-section-number-width) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--tr-space-3);
+}
+
+.sectionNum {
+  font-family: var(--tr-font-mono);
+  font-size: var(--tr-text-xs);
+  color: var(--tr-color-fg-dim);
+  letter-spacing: var(--tr-tracking-caps);
+  font-weight: 400;
+}
+
+.sectionBody {
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-text-sm);
+  line-height: 1.7;
+  color: var(--tr-color-fg-muted);
+  letter-spacing: var(--tr-tracking-tight);
+  max-width: calc(72ch + var(--legal-section-indent));
+  padding-left: var(--legal-section-indent);
+}
+
+.sectionBody p {
+  margin: 0 0 var(--tr-space-3) 0;
+}
+
+.sectionBody p:last-child { margin-bottom: 0; }
+
+.sectionBody strong {
+  color: var(--tr-color-fg);
+  font-weight: 500;
+}
+
+.sectionBody ul {
+  list-style: none;
+  margin: 0 0 var(--tr-space-3) 0;
+  padding: 0;
+}
+
+.sectionBody li {
+  position: relative;
+  padding-left: var(--tr-space-4);
+  margin-bottom: var(--tr-space-2);
+}
+
+.sectionBody li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--tr-color-fg-dim);
+}
+
+.sectionBody a {
+  color: var(--tr-color-fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--tr-color-border-strong);
+  transition: border-color var(--tr-motion-base) var(--tr-ease);
+}
+.sectionBody a:hover { border-color: var(--tr-color-accent); }
+
+/* --- FOOTER META --- */
+
+.meta {
+  margin-top: var(--tr-space-16);
+  padding-top: var(--tr-space-6);
+  border-top: 1px solid var(--tr-color-border);
+  font-family: var(--tr-font-mono);
+  font-size: var(--tr-text-xs);
+  color: var(--tr-color-fg-dim);
+  letter-spacing: var(--tr-tracking-caps);
+  text-transform: uppercase;
+}
+
+/* --- PAGE FOOTER --- */
+
+.footer {
+  border-top: 1px solid var(--tr-color-border);
+  padding: var(--tr-space-6) var(--legal-shell-gutter);
+  max-width: var(--legal-shell-width);
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tr-space-4);
+  flex-wrap: wrap;
+}
+
+.footerBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tr-space-2);
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-text-sm);
+  color: var(--tr-color-fg-muted);
+}
+
+.footerLinks {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tr-space-4);
+  font-size: var(--tr-text-sm);
+}
+
+.footerLinks a {
+  color: var(--tr-color-fg-muted);
+  text-decoration: none;
+  letter-spacing: var(--tr-tracking-tight);
+  transition: color var(--tr-motion-base) var(--tr-ease);
+}
+.footerLinks a:hover { color: var(--tr-color-fg); }
+
+.footerMeta {
+  font-family: var(--tr-font-mono);
+  font-size: var(--tr-text-xs);
+  color: var(--tr-color-fg-dim);
+  letter-spacing: var(--tr-tracking-caps);
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .page {
+    --legal-shell-gutter: var(--tr-space-4);
+  }
+
+  .main {
+    padding-top: var(--tr-space-8);
+    padding-bottom: var(--tr-space-12);
+  }
+
+  .title {
+    font-size: var(--tr-text-xl);
+  }
+
+  .lede {
+    font-size: var(--tr-text-base);
+    margin-bottom: var(--tr-space-8);
+  }
+
+  .section {
+    margin-bottom: var(--tr-space-8);
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

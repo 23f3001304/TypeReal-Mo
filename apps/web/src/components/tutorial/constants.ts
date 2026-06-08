@@ -1,0 +1,6 @@
+export const SPOTLIGHT_PADDING = 10;
+export const TOOLTIP_GAP = 14;
+export const TOOLTIP_WIDTH = 360;
+
+export const TEST_SURFACE_START_INDEX = 7;
+export const DASHBOARD_SURFACE_RETURN_INDEX = TEST_SURFACE_START_INDEX - 1;

@@ -1,0 +1,45 @@
+/* TypingField - backdrop of mini typewriters.
+ * Slots are absolutely positioned; carets blink while typing pauses.
+ */
+
+.wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slot {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--tr-font-mono);
+  font-size: 12px;
+  letter-spacing: var(--tr-tracking-mono);
+  color: var(--tr-color-fg-muted);
+  white-space: nowrap;
+  user-select: none;
+  /* sit a bit transparent so they recede behind the title */
+  opacity: 0.55;
+}
+
+.text {
+  display: inline-block;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 13px;
+  margin-left: 1px;
+  background: var(--tr-color-accent);
+  border-radius: 1px;
+  animation: tf-caret-blink 1s steps(2, jump-none) infinite;
+  vertical-align: middle;
+}
+
+@keyframes tf-caret-blink {
+  0%, 50%   { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}

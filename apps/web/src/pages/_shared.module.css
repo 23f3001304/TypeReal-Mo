@@ -1,0 +1,51 @@
+/*
+ * Shared page-shell classes used via CSS-Modules `composes:` by Test,
+ * Ghost, and Duel (and any future page adopting the same brand / swatch /
+ * legend vocabulary).
+ *
+ * Only rules that are byte-identical across every consumer live here —
+ * subtle per-page deviations (different `.kbd` colour, different `.page`
+ * max-width, etc.) stay in each page's own module to avoid silent visual
+ * regressions during refactors like this one.
+ */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tr-space-2);
+  font-size: var(--tr-text-base);
+  font-weight: 500;
+  color: var(--tr-color-fg);
+}
+
+.brandMark {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--tr-color-fg);
+  border-radius: var(--tr-radius-sm);
+  box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.25);
+}
+
+.duelLegend {
+  display: flex;
+  gap: var(--tr-space-6);
+  font-size: var(--tr-text-sm);
+  color: var(--tr-color-fg-muted);
+}
+
+.duelLegend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tr-space-2);
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--tr-radius-sm);
+}
+
+.swatchYou   { background: var(--tr-color-fg); }
+.swatchGhost { background: var(--tr-color-ghost); }
+.swatchOpp   { background: var(--tr-color-opponent); }

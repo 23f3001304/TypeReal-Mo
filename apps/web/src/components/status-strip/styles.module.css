@@ -1,0 +1,20 @@
+.strip {
+  font-family: var(--tr-font-mono);
+  font-size: var(--tr-text-xs);
+  color: var(--tr-color-fg-muted);
+  letter-spacing: var(--tr-tracking-caps);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  user-select: none;
+}
+
+.dot {
+  color: var(--tr-color-fg-dim);
+  margin: 0 var(--tr-space-1);
+}
+
+.idle    { color: var(--tr-color-fg-muted); }
+.active  { color: var(--tr-color-accent); }
+.success { color: var(--tr-color-success); }
+.error   { color: var(--tr-color-error); }

@@ -1,0 +1,43 @@
+# ---- Dependencies ----
+node_modules/
+
+# ---- Environment & secrets ----
+.env
+.env.*
+!.env.example
+ser.json
+service-account*.json
+*-firebase-adminsdk-*.json
+API_KEYS.md
+
+# ---- Build output ----
+dist/
+build/
+*.tsbuildinfo
+
+# ---- Local tooling (bundled Postgres binaries, archives, etc.) ----
+.tools/
+
+# ---- Databases: local DBs, dumps, backups ----
+*.db
+*.db-journal
+*.sqlite
+*.dump
+backups/
+prisma/*.db
+prisma/*.db-journal
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Docs: ignore all Markdown except README ----
+*.md
+!README.md
+
+# ---- Claude Code local files ----
+.claude/
+
+# ---- Editor / OS noise ----
+.DS_Store
+Thumbs.db

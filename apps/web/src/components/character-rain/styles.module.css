@@ -1,0 +1,90 @@
+/* CharacterRain - characters fall diagonally upper-right → lower-left.
+ * Each drop has a faint trail via text-shadow stack (ghost copies behind it).
+ */
+
+.wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.drop,
+.dropAccent {
+  position: absolute;
+  font-family: var(--tr-font-mono);
+  font-size: 13px;
+  letter-spacing: var(--tr-tracking-mono);
+  line-height: 1;
+  user-select: none;
+  will-change: transform, opacity;
+  animation-name: rain;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* The diagonal trail - a ::before line that extends from the character's
+ * center toward the upper-right (where the drop came from), fading out.
+ * rotate(-45deg) matches the translate(-460px, 460px) motion direction:
+ * the drop moves down-left, the trail points up-right.
+ */
+.drop::before,
+.dropAccent::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 1px;
+  transform-origin: left center;
+  transform: rotate(-45deg);
+  pointer-events: none;
+}
+
+.drop {
+  color: var(--tr-color-fg);
+}
+.drop::before {
+  background: linear-gradient(
+    90deg,
+    var(--tr-color-fg) 0%,
+    var(--tr-color-fg-muted) 30%,
+    transparent 100%
+  );
+  opacity: 0.55;
+}
+
+.dropAccent {
+  color: var(--tr-color-accent);
+}
+.dropAccent::before {
+  background: linear-gradient(
+    90deg,
+    var(--tr-color-accent) 0%,
+    rgba(217, 119, 87, 0.5) 30%,
+    transparent 100%
+  );
+  opacity: 0.7;
+}
+
+@keyframes rain {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    /* diagonal fall - up-right to down-left */
+    transform: translate(-460px, 460px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .wrap {
+    display: none;
+  }
+}

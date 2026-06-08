@@ -1,0 +1,131 @@
+.stack {
+  position: fixed;
+  bottom: var(--tr-space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(420px, calc(100vw - var(--tr-space-6) * 2));
+  /* Height is set inline per render so the hover hit-area matches the
+     collapsed deck vs the fanned-out list. Cards are absolutely stacked
+     from the bottom edge. */
+  pointer-events: none;
+}
+
+/* Only a solid hit-area while fanned out, so collapsed toasts never block
+   clicks on the page behind them. The front card stays clickable via its
+   own pointer-events (set inline). */
+.stackExpanded {
+  pointer-events: auto;
+}
+
+.toast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--tr-space-3);
+  align-items: flex-start;
+  padding: var(--tr-space-3) var(--tr-space-4);
+  background: var(--tr-color-surface);
+  border-radius: var(--tr-radius-lg);
+  box-shadow:
+    inset 0 1px 0 0 var(--tr-shadow-inset-bottom),
+    inset 0 0 0 1px var(--tr-color-border),
+    0 8px 28px 0 rgba(0, 0, 0, 0.45);
+  font-family: var(--tr-font-sans);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tr-color-accent);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--tr-text-sm);
+  color: var(--tr-color-fg);
+  font-weight: 500;
+  letter-spacing: var(--tr-tracking-tight);
+}
+
+.message {
+  font-size: var(--tr-text-xs);
+  color: var(--tr-color-fg-muted);
+  line-height: 1.4;
+  letter-spacing: var(--tr-tracking-tight);
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tr-space-2);
+}
+
+.actionPrimary,
+.actionSecondary,
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tr-space-1);
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tr-tracking-tight);
+  padding: 4px 10px;
+  border-radius: var(--tr-radius-sm);
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--tr-motion-base) var(--tr-ease), filter var(--tr-motion-base) var(--tr-ease);
+}
+
+.actionPrimary {
+  background: var(--tr-color-accent);
+  color: var(--tr-color-bg);
+  box-shadow:
+    inset 0 1px 2px 0 rgba(0, 0, 0, 0.25),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.1);
+}
+.actionPrimary:hover { filter: brightness(1.06); }
+.actionPrimary:disabled,
+.actionSecondary:disabled {
+  cursor: wait;
+  opacity: 0.58;
+}
+.actionPrimary:disabled:hover {
+  filter: none;
+}
+
+.actionSecondary {
+  background: var(--tr-color-surface-2);
+  color: var(--tr-color-fg-muted);
+  box-shadow:
+    inset 0 1px 2px 0 var(--tr-shadow-inset-top),
+    inset 0 -1px 0 0 var(--tr-shadow-inset-bottom);
+}
+.actionSecondary:hover { background: var(--tr-color-surface-3); color: var(--tr-color-fg); }
+.actionSecondary:disabled:hover {
+  background: var(--tr-color-surface-2);
+  color: var(--tr-color-fg-muted);
+}
+
+.close {
+  background: transparent;
+  color: var(--tr-color-fg-dim);
+  padding: 2px 6px;
+}
+.close:hover { color: var(--tr-color-fg); }

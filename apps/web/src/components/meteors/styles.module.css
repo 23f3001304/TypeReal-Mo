@@ -1,0 +1,55 @@
+/* Meteors - Magic UI / Aceternity pattern, tuned to the TypeReal palette.
+ * Each meteor is a 2x2 dot with a 60px trail (::before), rotated 215° so it
+ * falls diagonally from upper-right to lower-left.
+ */
+
+.wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.meteor {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--tr-color-fg);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform: rotate(215deg);
+  animation-name: meteor;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.meteor::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 60px;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    var(--tr-color-fg-muted),
+    transparent
+  );
+}
+
+@keyframes meteor {
+  0% {
+    transform: rotate(215deg) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(215deg) translateX(-700px);
+    opacity: 0;
+  }
+}

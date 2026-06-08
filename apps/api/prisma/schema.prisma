@@ -1,0 +1,281 @@
+// TypeReal - auth-phase schema.
+// Models for Test, Theme, Match (per working doc §4) land in later phases.
+// Uses Postgres for hosted storage. Point DATABASE_URL at Neon/Supabase.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- User ----------
+
+model User {
+  id          String   @id @default(cuid())
+  email       String?  @unique
+  googleId    String?  @unique
+  displayName String
+  avatarUrl   String?
+  friendCode  String?  @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sessions           Session[]
+  verificationTokens VerificationToken[]
+  tests              Test[]
+  themes             Theme[]
+  matchesA           Match[]             @relation("PlayerA")
+  matchesB           Match[]             @relation("PlayerB")
+
+  friendshipsA       Friendship[]        @relation("FriendshipUserA")
+  friendshipsB       Friendship[]        @relation("FriendshipUserB")
+  friendRequestsSent FriendRequest[]     @relation("FriendRequestFrom")
+  friendRequestsRecv FriendRequest[]     @relation("FriendRequestTo")
+  duelInvitesSent    DuelInvite[]        @relation("DuelInviteFrom")
+  duelInvitesRecv    DuelInvite[]        @relation("DuelInviteTo")
+  notifications      Notification[]
+  pushSubscriptions  PushSubscription[]
+}
+
+// ---------- Session (Lucia v3) ----------
+// Lucia's Prisma adapter expects exactly these fields on a Session row.
+
+model Session {
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  user      User     @relation(references: [id], fields: [userId], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ---------- Magic-link tokens ----------
+// Stored hashed (sha-256) so a DB dump can't be used to log in as a user.
+// `userId` is null when the token was minted from a fresh /signup email
+// (we don't create the User until the link is clicked).
+
+model VerificationToken {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  email      String
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode       String // "login" | "signup"
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime @default(now())
+
+  @@index([email])
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ---------- Test ----------
+// One completed typing test. Anonymous tests have userId=null and are GC'd
+// after 24h (working doc §4 notes). chartData + modeParams are JSON strings
+// because SQLite doesn't have a native JSON column. Anti-cheat keystroke log
+// is deferred until §15 ships - for now we trust the client.
+
+model Test {
+  id              String   @id @default(cuid())
+  userId          String?
+  user            User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  mode            String   // 'time' | 'words' | 'quote' | 'zen' | 'numbers' | 'code' | 'custom'
+  modeParams      String   // JSON of { duration?, count?, length?, lang?, ... }
+  language        String   @default("english")
+
+  wpm             Float
+  rawWpm          Float
+  accuracy        Float
+  consistency     Float    @default(0)
+  charsCorrect    Int
+  charsIncorrect  Int
+  charsExtra      Int      @default(0)
+  charsMissed     Int      @default(0)
+  errors          Int
+  duration        Float    // seconds elapsed
+
+  // Per-second ticks: JSON [{ t, wpm, rawWpm, errors }, ...]
+  chartData       String   @default("[]")
+
+  matchId         String?
+  match           Match?   @relation(fields: [matchId], references: [id])
+
+  createdAt       DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([userId, mode, createdAt])
+  @@index([userId, wpm, accuracy])
+  @@index([userId, mode, wpm, accuracy])
+  @@index([userId, accuracy])
+  @@index([userId, mode, accuracy])
+  @@index([matchId])
+}
+
+// ---------- Theme ----------
+// User-saved theme. Tokens are a JSON object matching the design language §2.
+
+model Theme {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name        String
+  slug        String?  @unique
+  isPublic    Boolean  @default(false)
+  isBuiltIn   Boolean  @default(false)
+
+  tokens      String   // JSON object of theme tokens
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([userId, updatedAt])
+  @@index([userId, name])
+}
+
+// ---------- Match ----------
+// A 1v1 duel room. SQLite stores structured fields as JSON strings for dev.
+
+model Match {
+  id          String    @id @default(cuid())
+  roomCode    String    @unique
+
+  playerAId   String
+  playerA     User      @relation("PlayerA", fields: [playerAId], references: [id], onDelete: Cascade)
+  playerBId   String?
+  playerB     User?     @relation("PlayerB", fields: [playerBId], references: [id], onDelete: SetNull)
+
+  mode        String    @default("words")
+  modeParams  String    @default("{\"count\":25}")
+  passage     String
+  seed        String
+
+  // INVITED is a pre-WAITING state used when player A creates the room via a
+  // friend duel invite. The room becomes WAITING once player B accepts.
+  status      String    @default("WAITING") // INVITED | WAITING | ACTIVE | FINISHED | ABANDONED | EXPIRED
+  startedAt   DateTime?
+  finishedAt  DateTime?
+
+  tests       Test[]
+  invites     DuelInvite[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([playerAId, createdAt])
+  @@index([playerBId, createdAt])
+  @@index([status, createdAt])
+}
+
+// ---------- Friendship ----------
+// A two-sided accepted friendship. We canonicalise so userAId < userBId at
+// write time, which lets us enforce uniqueness with one composite key and
+// makes "is this pair friends?" a single lookup instead of two OR'd queries.
+
+model Friendship {
+  id        String   @id @default(cuid())
+  userAId   String
+  userBId   String
+  userA     User     @relation("FriendshipUserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB     User     @relation("FriendshipUserB", fields: [userBId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userAId, userBId])
+  @@index([userAId])
+  @@index([userBId])
+}
+
+// ---------- FriendRequest ----------
+// A pending friend request from one user to another. status moves
+// PENDING -> ACCEPTED | DENIED | CANCELED. Accepted requests are also
+// surfaced as a Friendship row; we keep the request row around for audit.
+
+model FriendRequest {
+  id         String   @id @default(cuid())
+  fromId     String
+  toId       String
+  from       User     @relation("FriendRequestFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to         User     @relation("FriendRequestTo",   fields: [toId],   references: [id], onDelete: Cascade)
+
+  status     String   @default("PENDING") // PENDING | ACCEPTED | DENIED | CANCELED
+  message    String?  // optional note sent with the request (max 140 chars in API)
+
+  createdAt  DateTime @default(now())
+  resolvedAt DateTime?
+
+  @@index([fromId, status])
+  @@index([toId, status])
+  @@index([toId, createdAt])
+}
+
+// ---------- DuelInvite ----------
+// A friend-to-friend duel invite. Carries a reference to the pre-created
+// Match (status=INVITED) so accepting flips the match to WAITING.
+
+model DuelInvite {
+  id        String   @id @default(cuid())
+  fromId    String
+  toId      String
+  matchId   String
+  from      User     @relation("DuelInviteFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to        User     @relation("DuelInviteTo",   fields: [toId],   references: [id], onDelete: Cascade)
+  match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  status    String   @default("PENDING") // PENDING | ACCEPTED | DENIED | EXPIRED | CANCELED
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  resolvedAt DateTime?
+
+  @@index([toId, status])
+  @@index([fromId, status])
+  @@index([matchId])
+  @@index([expiresAt])
+}
+
+// ---------- Notification ----------
+// One unread bell-icon entry for a user. payload is JSON; kind decides the
+// shape and how the dropdown renders it.
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  kind      String   // 'friend_request' | 'friend_accepted' | 'duel_invite' | 'duel_invite_accepted' | 'duel_invite_denied'
+  payload   String   // JSON, shape depends on kind
+
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId, readAt, createdAt])
+  @@index([userId, createdAt])
+}
+
+// ---------- PushSubscription ----------
+// Browser Web Push endpoints for news-site-style notifications when the app
+// is closed. Each endpoint is globally unique and re-assigned to the current
+// signed-in user if the same browser signs into a different account.
+
+model PushSubscription {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  endpoint       String    @unique
+  p256dh         String
+  auth           String
+  expirationTime DateTime?
+  userAgent      String?
+
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([updatedAt])
+}

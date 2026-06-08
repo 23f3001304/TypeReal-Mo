@@ -1,0 +1,8 @@
+.panel {
+  background: var(--tr-color-surface);
+  border-radius: var(--tr-radius-lg);
+  padding: var(--tr-space-6);
+  box-shadow:
+    inset 0 1px 0 0 var(--tr-shadow-inset-bottom),
+    inset 0 0 0 1px var(--tr-color-border);
+}

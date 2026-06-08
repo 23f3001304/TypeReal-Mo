@@ -1,0 +1,90 @@
+.figure {
+  margin: 0;
+  width: 100%;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--tr-font-mono);
+  font-size: var(--tr-text-xs);
+  color: var(--tr-color-fg-muted);
+  letter-spacing: var(--tr-tracking-caps);
+  text-transform: uppercase;
+  margin-bottom: var(--tr-space-3);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tr-space-3);
+}
+
+.swatchSolid,
+.swatchDashed,
+.swatchDot {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: var(--tr-space-1);
+}
+
+.swatchSolid {
+  width: 14px;
+  height: 2px;
+  background: var(--tr-color-fg);
+}
+
+.swatchDashed {
+  width: 14px;
+  height: 0;
+  border-top: 1.5px dashed var(--tr-color-fg-muted);
+}
+
+.swatchDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tr-color-error);
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.grid {
+  stroke: var(--tr-color-border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.axis {
+  stroke: var(--tr-color-fg-dim);
+  stroke-width: 1;
+}
+
+.tick {
+  font-family: var(--tr-font-mono);
+  font-size: 10px;
+  fill: var(--tr-color-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rawLine {
+  fill: none;
+  stroke: var(--tr-color-fg-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.wpmLine {
+  fill: none;
+  stroke: var(--tr-color-fg);
+  stroke-width: 2;
+}
+
+.errorDot {
+  fill: var(--tr-color-error);
+}

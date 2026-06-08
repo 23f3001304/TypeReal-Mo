@@ -1,0 +1,186 @@
+.wrap {
+  position: relative;
+  font-family: var(--tr-font-passage);
+  /* Use the user's chosen size exactly. clamp() here was silently capping
+     the slider on small viewports, which made the text-size control feel
+     broken. The min() ensures we still wrap on narrow screens. */
+  font-size: var(--tr-text-passage);
+  line-height: var(--tr-passage-leading, 1.75);
+  letter-spacing: var(--tr-tracking-mono);
+  color: var(--tr-color-fg-dim);
+  user-select: none;
+  max-width: 60ch;
+  margin: 0 auto;
+  /* So small viewports + large user-picked font don't cause horizontal scroll */
+  width: 100%;
+  /* min-width: 0 stops a grid/flex parent from honoring our intrinsic
+     content width (which would let a long passage push us past 60ch). */
+  min-width: 0;
+  box-sizing: border-box;
+  /* Visible row cap. The container clips; the inner .passage gets a
+     translateY so the caret stays around the middle line as you type. */
+  max-height: calc(var(--tr-passage-max-lines, 3) * var(--tr-passage-line-box, 1.75em));
+  overflow: hidden;
+}
+
+
+:global([data-passage-lines='full']) .wrap {
+  max-height: var(--tr-passage-full-height, calc(100dvh - 260px));
+  overflow: hidden;
+}
+
+.passageScroller {
+  transition: transform 180ms var(--tr-ease);
+  will-change: transform;
+}
+
+:global([data-passage-lines='full']) .passageScroller {
+  transition: transform 240ms var(--tr-ease);
+}
+
+.passage {
+  position: relative;
+  text-align: var(--tr-passage-align, left);
+  /* justify the LAST line of each paragraph/line too, so the visible
+     edge-to-edge effect is uniform */
+  text-align-last: var(--tr-passage-align-last, auto);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+/* A line in a multi-line passage. block-level so newlines work; min-height
+   keeps blank-ish lines from collapsing. */
+.line {
+  display: block;
+  min-height: 1em;
+  text-align: inherit;
+  text-align-last: inherit;
+}
+
+/* Word group: keep chars together with nowrap, but DISPLAY: INLINE so the
+   browser can justify between word tokens like normal text. */
+.word {
+  display: inline;
+  white-space: nowrap;
+}
+
+/* Space token - a real inline-text space char so justify can stretch it. */
+.spaceChar { white-space: normal; }
+
+/* The visible glyph for a newline char (an enter-arrow), dim by default;
+   inherits the same data-state colouring as any other char. */
+.newline {
+  opacity: 0.5;
+  font-size: 0.85em;
+}
+
+.char {
+  position: relative;
+  transition: color var(--tr-motion-fast) var(--tr-ease);
+}
+
+.char[data-state='untyped']   { color: var(--tr-color-fg-dim); }
+.char[data-state='untyped'][data-opponent='true'] {
+  color: var(--tr-color-opponent);
+}
+.char[data-state='untyped'][data-ghost='true'] {
+  color: var(--tr-color-ghost);
+}
+/* If the ghost and opponent ever overlap on the same untyped char, the
+   opponent (live player) wins, since it's the more important signal. */
+.char[data-state='untyped'][data-opponent='true'][data-ghost='true'] {
+  color: var(--tr-color-opponent);
+}
+.char[data-state='correct']   { color: var(--tr-color-fg); }
+.char[data-state='incorrect'] {
+  color: var(--tr-color-error);
+  text-decoration: underline;
+  text-decoration-color: var(--tr-color-error);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  background: var(--tr-color-accent);
+  border-radius: 1px;
+  /* transform eases for cell-to-cell motion; height is INSTANT so that
+     changing the passage font size never makes the caret feel rubbery. */
+  transition: transform 80ms var(--tr-ease);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.opponentCaret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  background: var(--tr-color-opponent);
+  border-radius: 1px;
+  transition: transform 110ms var(--tr-ease);
+  will-change: transform;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tr-color-opponent) 20%, transparent);
+}
+
+.opponentCaret::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--tr-color-opponent);
+}
+
+.ghostCaret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  background: var(--tr-color-ghost);
+  border-radius: 1px;
+  transition: transform 110ms var(--tr-ease);
+  will-change: transform;
+  pointer-events: none;
+  opacity: 0.7;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tr-color-ghost) 18%, transparent);
+}
+
+.ghostCaret::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--tr-color-ghost);
+}
+
+/* When the user picks Caret: instant in the theme widget, kill the transit. */
+:global([data-caret='instant']) .caret {
+  transition: none;
+}
+
+:global([data-caret='instant']) .opponentCaret,
+:global([data-caret='instant']) .ghostCaret {
+  transition: none;
+}
+
+.caret:not(.caretTyping) {
+  animation: surface-blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes surface-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
